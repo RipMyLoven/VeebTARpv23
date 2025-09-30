@@ -1,0 +1,6 @@
+@VeebTARpv23_HostAddress = http://localhost:5135
+
+GET {{VeebTARpv23_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
