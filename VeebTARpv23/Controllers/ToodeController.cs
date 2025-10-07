@@ -39,6 +39,7 @@ namespace VeebTARpv23.Controllers
             return "Kustutatud!";
         }
 
+
         
         // POST https://localhost:4444/tooted/lisa/1/Coca/1.5/true
         [HttpPost("lisa/{id}/{nimi}/{hind}/{aktiivne}")]
@@ -48,13 +49,25 @@ namespace VeebTARpv23.Controllers
             _tooted.Add(toode);
             return _tooted;
         }
-        
-        [HttpPost("lisa2")]
+
+        [HttpPost("lisa2/{id}/{nimi}/{hind}/{aktiivne}")]
         public List<Toode> Add2(int id, string nimi, double hind, bool aktiivne)
         {
             Toode toode = new Toode(id, nimi, hind, aktiivne);
             _tooted.Add(toode);
             return _tooted;
+        }
+
+        [HttpPost("lisa2")]
+        public IActionResult LisaJson([FromBody] Toode toode)
+        {
+            if (toode == null)
+            {
+                return BadRequest("JSON data is missing");
+            }
+
+            _tooted.Add(toode);
+            return Ok(_tooted);
         }
 
         // PATCH https://localhost:4444/tooted/hind-dollaritesse/1.5
